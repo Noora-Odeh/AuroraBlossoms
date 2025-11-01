@@ -1,0 +1,181 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="brbr1" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="df013db5-f76e-44d3-b0df-bcbc46d93160">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50.0" bold="true"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18.0"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12.0" bold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12.0"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle backcolor="#E6DAC3">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[SELECT 
+    o.order_id,
+    o.order_date,
+    e.name AS employee_name,
+    f.name AS flower_name,
+    od.quantity,
+    f.price,
+    (od.quantity * f.price) AS item_total
+FROM 
+    orders o
+JOIN 
+    employees e ON o.employee_id = e.employee_id
+JOIN 
+    order_details od ON o.order_id = od.order_id
+JOIN 
+    flowers f ON od.flower_id = f.flower_id
+ORDER BY 
+    o.order_id, flower_name;]]></query>
+	<field name="order_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="order_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="order_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="employee_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="employee_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="employee_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="employees"/>
+	</field>
+	<field name="flower_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="flower_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="flower_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="flowers"/>
+	</field>
+	<field name="quantity" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="order_details"/>
+	</field>
+	<field name="price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="price"/>
+		<property name="com.jaspersoft.studio.field.label" value="price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="flowers"/>
+	</field>
+	<field name="item_total" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="item_total"/>
+		<property name="com.jaspersoft.studio.field.label" value="item_total"/>
+	</field>
+	<group name="Group1">
+		<expression><![CDATA[$F{order_date}]]></expression>
+		<groupHeader>
+			<band height="37">
+				<element kind="frame" uuid="ff649bda-bbd1-4c2d-bd67-21f69ad64bbf" mode="Opaque" x="-21" y="7" width="843" height="24" forecolor="#B89F7D" backcolor="#F2EBDF">
+					<element kind="rectangle" uuid="a7ae31ce-9474-4e4b-9627-eb9152ff7b80" mode="Opaque" x="21" y="0" width="36" height="24" backcolor="#736343">
+						<pen lineWidth="0.0"/>
+					</element>
+					<element kind="textField" uuid="b5a25815-f4ed-4382-9712-d113dc519d4e" x="68" y="0" width="755" height="24" forecolor="#736343" bold="true" style="SubTitle">
+						<expression><![CDATA[$F{order_date}]]></expression>
+					</element>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="6"/>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="136" splitType="Stretch">
+		<element kind="image" uuid="1c003177-754c-448f-8ce1-16868856f545" x="0" y="0" width="164" height="126">
+			<expression><![CDATA["coffee.jpg"]]></expression>
+		</element>
+		<element kind="staticText" uuid="bc1ce1da-8232-46ea-be55-cec4abb986dd" x="270" y="0" width="263" height="62" vTextAlign="Middle" style="Title">
+			<text><![CDATA[Coffee Title]]></text>
+		</element>
+		<element kind="staticText" uuid="f6a78448-8260-4445-a9e0-e3fb53b080d9" x="303" y="62" width="196" height="22" fontName="Times New Roman" style="SubTitle">
+			<text><![CDATA[Coffee SubTitle]]></text>
+		</element>
+		<element kind="staticText" uuid="8240065e-64b6-4170-b5d9-6341598e7b35" x="172" y="94" width="383" height="42" fontSize="10.0" hTextAlign="Right">
+			<text><![CDATA[Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce auctor purus gravida arcu aliquam mattis. Donec et nulla libero, ut varius massa. Nulla sed turpis elit. Etiam aliquet mauris a ligula hendrerit in auctor leo lobortis.]]></text>
+		</element>
+		<element kind="image" uuid="4aa6f4d1-27dc-4b34-9227-59e19ce2c959" x="633" y="-73" width="219" height="209">
+			<expression><![CDATA["coffee_stain.png"]]></expression>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="16" splitType="Stretch">
+		<element kind="line" uuid="e9d2002a-c8ee-4649-a258-640dad29110c" positionType="FixRelativeToBottom" x="0" y="15" width="802" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+		<element kind="staticText" uuid="6304a7a7-f2e6-4e03-ac55-c0964ccefbb2" x="0" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[order_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5a51c901-219b-4b34-9cfe-ba11de3d4f46"/>
+		</element>
+		<element kind="staticText" uuid="1db5ec12-987b-4ae7-bd39-569179e9a3d6" x="133" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[employee_name]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="00eea355-a859-4099-ad22-b91c239c0715"/>
+		</element>
+		<element kind="staticText" uuid="3f29b17b-7dac-4a77-a96a-ce270922e414" x="266" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[flower_name]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="59112515-12a9-48a4-88c3-6cfa9248a084"/>
+		</element>
+		<element kind="staticText" uuid="aae3bf58-e9a0-4c62-8d47-1a60643f594d" x="399" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[quantity]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dbdb25f4-ba96-4e7d-aeb1-5a460eda6e7b"/>
+		</element>
+		<element kind="staticText" uuid="c3f6921d-276e-4a34-b40c-eae12823be9b" x="532" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[price]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="819dd84c-ed7f-4433-bd0f-dc88e49ae78c"/>
+		</element>
+		<element kind="staticText" uuid="4b6c0472-1975-4f47-98d0-36eec1f4e338" x="665" y="0" width="133" height="15" forecolor="#736343" style="Column header">
+			<text><![CDATA[item_total]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="686048cd-cac1-4d0e-8a2f-44db108e3bcb"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<element kind="frame" uuid="fa7cec56-4ec1-48e6-a26e-7266a995d174" mode="Opaque" x="0" y="0" width="802" height="15" style="Row">
+				<element kind="textField" uuid="07be9f25-0de8-4ccb-a17c-300c53076103" x="0" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{order_id}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5a51c901-219b-4b34-9cfe-ba11de3d4f46"/>
+				</element>
+				<element kind="textField" uuid="961a61a2-ff8a-4df0-adad-3f4d4db880aa" x="133" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{employee_name}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="00eea355-a859-4099-ad22-b91c239c0715"/>
+				</element>
+				<element kind="textField" uuid="0a5d59da-ed03-43ad-9413-9513b04a9bb3" x="266" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{flower_name}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="59112515-12a9-48a4-88c3-6cfa9248a084"/>
+				</element>
+				<element kind="textField" uuid="4aaaa104-bc69-44ef-9a94-e0f29f10b3b3" x="399" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{quantity}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dbdb25f4-ba96-4e7d-aeb1-5a460eda6e7b"/>
+				</element>
+				<element kind="textField" uuid="5fd1b361-849a-45f3-ab72-2e2410fc1a48" x="532" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{price}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="819dd84c-ed7f-4433-bd0f-dc88e49ae78c"/>
+				</element>
+				<element kind="textField" uuid="4e2a3231-9b44-440f-9c68-8c6f040806a9" x="665" y="0" width="133" height="15" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{item_total}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="686048cd-cac1-4d0e-8a2f-44db108e3bcb"/>
+				</element>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="6" splitType="Stretch">
+		<element kind="line" uuid="fa5e88d5-a011-4e32-8f12-ce923f903111" positionType="FixRelativeToBottom" x="0" y="3" width="802" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="25" splitType="Stretch">
+		<element kind="frame" uuid="5d8169bd-4a75-48c8-8a68-6d3ad5ba9402" mode="Opaque" x="-21" y="1" width="843" height="24" forecolor="#D0B48E" backcolor="#F2EBDF">
+			<element kind="textField" uuid="e5e27efa-b599-499b-9ca3-848cb511cb7b" x="783" y="1" width="40" height="20" forecolor="#736343" fontSize="10.0" evaluationTime="Report" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+			</element>
+			<element kind="textField" uuid="18cfe1ca-f7d6-48b0-9827-28578b42a5e0" x="703" y="1" width="80" height="20" forecolor="#736343" fontSize="10.0" bold="false" hTextAlign="Right" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+			</element>
+			<element kind="textField" uuid="fbce24bb-3cb1-44a3-8eec-8c067ddbe5b5" x="22" y="1" width="197" height="20" forecolor="#736343" fontSize="10.0" pattern="EEEEE dd MMMMM yyyy" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[new java.util.Date()]]></expression>
+			</element>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>
